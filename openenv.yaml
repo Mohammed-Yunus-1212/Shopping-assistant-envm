@@ -9,4 +9,4 @@ tasks:
 api_schema: openenv-core
 license: MIT
 author: Riyasat
-entrypoint: server.app:app
+entrypoint: server.app:main

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException, Query
+import uvicorn
 
 from .environment import ShoppingAssistantEnvironment
 from .models import EnvironmentState, ShoppingAction, ShoppingObservation, StepResponse
@@ -38,3 +39,11 @@ def step(action: ShoppingAction) -> StepResponse:
 @app.get("/state", response_model=EnvironmentState)
 def state() -> EnvironmentState:
     return env.state()
+
+
+def main() -> None:
+    uvicorn.run("server.app:app", host="0.0.0.0", port=7860)
+
+
+if __name__ == "__main__":
+    main()
