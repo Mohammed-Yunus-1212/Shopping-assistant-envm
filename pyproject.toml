@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopping-assistant-env"
+version = "1.0.0"
+description = "OpenEnv shopping assistant environment for product recommendation, platform comparison, and deal timing prediction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Riyasat" }
+]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.0",
+  "pydantic>=2.0.0",
+  "requests>=2.31.0",
+  "openai>=1.0.0",
+  "openenv-core>=0.2.0",
+]
+
+[project.scripts]
+server = "server.app:app"
+
+[tool.setuptools]
+py-modules = ["client", "inference", "models"]
+
+[tool.setuptools.packages.find]
+include = ["server*"]

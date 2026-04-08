@@ -1,0 +1,116 @@
+[
+  {
+    "query_id": "medium-headphones-001",
+    "task_name": "Platform & Offer Analyzer",
+    "user_query": "Find wireless noise-cancelling headphones under 12000 with the best platform offer.",
+    "budget": 12000,
+    "preferences": ["headphones", "wireless", "noise cancellation"],
+    "available_platforms": ["Amazon", "Flipkart", "Tata CLiQ"],
+    "seasonal_trends": {
+      "Amazon": "Prime Day Audio Deals",
+      "Flipkart": "Electronics Sale",
+      "Tata CLiQ": "Luxury Audio Weekend"
+    },
+    "products": [
+      {
+        "name": "Sony WH-CH720N",
+        "category": "headphones",
+        "price": 9990,
+        "attributes": ["wireless", "noise cancellation", "long battery"],
+        "ratings": 4.5
+      },
+      {
+        "name": "JBL Tune 770NC",
+        "category": "headphones",
+        "price": 8999,
+        "attributes": ["wireless", "noise cancellation", "bass"],
+        "ratings": 4.2
+      },
+      {
+        "name": "Bose QuietComfort Ultra",
+        "category": "headphones",
+        "price": 29900,
+        "attributes": ["wireless", "noise cancellation", "premium"],
+        "ratings": 4.8
+      }
+    ],
+    "platform_offers": {
+      "Amazon": {
+        "base_discount_percent": 12,
+        "cashback_percent": 5,
+        "cashback_card": "SBI Credit Card"
+      },
+      "Flipkart": {
+        "base_discount_percent": 10,
+        "cashback_percent": 3,
+        "cashback_card": "Axis Bank Credit Card"
+      },
+      "Tata CLiQ": {
+        "base_discount_percent": 8,
+        "cashback_percent": 2,
+        "cashback_card": "ICICI Credit Card"
+      }
+    },
+    "correct_products": ["Sony WH-CH720N", "JBL Tune 770NC"],
+    "best_platform": "Amazon",
+    "best_time": "Prime Day Audio Deals",
+    "cashback_card": "SBI Credit Card"
+  },
+  {
+    "query_id": "medium-smartwatch-002",
+    "task_name": "Platform & Offer Analyzer",
+    "user_query": "Need a fitness smartwatch under 8000 with GPS and best cashback option.",
+    "budget": 8000,
+    "preferences": ["smartwatch", "GPS", "fitness tracking"],
+    "available_platforms": ["Amazon", "Flipkart", "Myntra"],
+    "seasonal_trends": {
+      "Amazon": "Wearables Week",
+      "Flipkart": "Fitness Gadget Days",
+      "Myntra": "Lifestyle Tech Sale"
+    },
+    "products": [
+      {
+        "name": "Amazfit GTS 4 Mini",
+        "category": "smartwatch",
+        "price": 6999,
+        "attributes": ["GPS", "fitness tracking", "long battery"],
+        "ratings": 4.3
+      },
+      {
+        "name": "Noise ColorFit Pro 5 GPS",
+        "category": "smartwatch",
+        "price": 4999,
+        "attributes": ["GPS", "fitness tracking", "bluetooth calling"],
+        "ratings": 4.0
+      },
+      {
+        "name": "Apple Watch SE",
+        "category": "smartwatch",
+        "price": 24990,
+        "attributes": ["GPS", "fitness tracking", "ios"],
+        "ratings": 4.7
+      }
+    ],
+    "platform_offers": {
+      "Amazon": {
+        "base_discount_percent": 9,
+        "cashback_percent": 3,
+        "cashback_card": "SBI Credit Card"
+      },
+      "Flipkart": {
+        "base_discount_percent": 14,
+        "cashback_percent": 4,
+        "cashback_card": "Axis Bank Credit Card"
+      },
+      "Myntra": {
+        "base_discount_percent": 11,
+        "cashback_percent": 2,
+        "cashback_card": "Kotak Credit Card"
+      }
+    },
+    "correct_products": ["Amazfit GTS 4 Mini", "Noise ColorFit Pro 5 GPS"],
+    "best_platform": "Flipkart",
+    "best_time": "Fitness Gadget Days",
+    "cashback_card": "Axis Bank Credit Card"
+  }
+]

@@ -1,0 +1,12 @@
+id: shopping-assistant-env
+name: Intelligent Shopping Assistant
+description: An OpenEnv environment for training agents to recommend products, compare offers, and predict deal timing.
+version: 1.0.0
+tasks:
+  - easy
+  - medium
+  - hard
+api_schema: openenv-core
+license: MIT
+author: Your Name
+entrypoint: server.app:app

@@ -1,0 +1,82 @@
+[
+  {
+    "query_id": "easy-phone-camera-001",
+    "task_name": "Budget Fit Recommender",
+    "user_query": "Need a phone under 30000 with a great camera and clean software.",
+    "budget": 30000,
+    "preferences": ["smartphone", "good camera", "clean software"],
+    "available_platforms": ["Amazon", "Flipkart", "Croma"],
+    "seasonal_trends": {
+      "Amazon": "Summer Smartphone Days",
+      "Flipkart": "Mobile Bonanza",
+      "Croma": "Weekend Electronics Sale"
+    },
+    "products": [
+      {
+        "name": "Pixel 6a",
+        "category": "smartphone",
+        "price": 27999,
+        "attributes": ["good camera", "clean software", "compact"],
+        "ratings": 4.4
+      },
+      {
+        "name": "Redmi Note 13 Pro",
+        "category": "smartphone",
+        "price": 25999,
+        "attributes": ["good camera", "fast charging", "large display"],
+        "ratings": 4.3
+      },
+      {
+        "name": "iPhone 13",
+        "category": "smartphone",
+        "price": 48999,
+        "attributes": ["good camera", "ios", "premium"],
+        "ratings": 4.6
+      }
+    ],
+    "correct_products": ["Pixel 6a", "Redmi Note 13 Pro"],
+    "best_platform": "Flipkart",
+    "best_time": "Mobile Bonanza",
+    "cashback_card": "Axis Bank Credit Card"
+  },
+  {
+    "query_id": "easy-laptop-student-002",
+    "task_name": "Budget Fit Recommender",
+    "user_query": "Recommend a student laptop under 55000 with 16GB RAM and good battery life.",
+    "budget": 55000,
+    "preferences": ["laptop", "16GB RAM", "good battery"],
+    "available_platforms": ["Amazon", "Flipkart", "Reliance Digital"],
+    "seasonal_trends": {
+      "Amazon": "Back to College Sale",
+      "Flipkart": "Laptop Days",
+      "Reliance Digital": "Student Tech Fest"
+    },
+    "products": [
+      {
+        "name": "Lenovo IdeaPad Slim 5",
+        "category": "laptop",
+        "price": 52990,
+        "attributes": ["16GB RAM", "good battery", "lightweight"],
+        "ratings": 4.2
+      },
+      {
+        "name": "Acer Aspire 5",
+        "category": "laptop",
+        "price": 49990,
+        "attributes": ["16GB RAM", "good battery", "student friendly"],
+        "ratings": 4.1
+      },
+      {
+        "name": "MacBook Air M2",
+        "category": "laptop",
+        "price": 84990,
+        "attributes": ["good battery", "lightweight", "premium"],
+        "ratings": 4.7
+      }
+    ],
+    "correct_products": ["Lenovo IdeaPad Slim 5", "Acer Aspire 5"],
+    "best_platform": "Amazon",
+    "best_time": "Back to College Sale",
+    "cashback_card": "HDFC Bank Credit Card"
+  }
+]

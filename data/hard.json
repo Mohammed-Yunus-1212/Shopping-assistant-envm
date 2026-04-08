@@ -1,0 +1,160 @@
+[
+  {
+    "query_id": "hard-gaming-laptop-001",
+    "task_name": "Deal Timing Predictor",
+    "user_query": "I want a gaming laptop under 90000 with RTX graphics, 16GB RAM, and the best time to buy.",
+    "budget": 90000,
+    "preferences": ["gaming laptop", "RTX graphics", "16GB RAM"],
+    "available_platforms": ["Amazon", "Flipkart", "Croma"],
+    "seasonal_trends": {
+      "Amazon": "Great Indian Festival",
+      "Flipkart": "Big Billion Days",
+      "Croma": "Diwali Mega Sale"
+    },
+    "products": [
+      {
+        "name": "ASUS TUF Gaming F15 RTX 4060",
+        "category": "gaming laptop",
+        "price": 87990,
+        "attributes": ["RTX graphics", "16GB RAM", "144Hz display"],
+        "ratings": 4.4
+      },
+      {
+        "name": "Lenovo LOQ RTX 4050",
+        "category": "gaming laptop",
+        "price": 78990,
+        "attributes": ["RTX graphics", "16GB RAM", "gaming laptop"],
+        "ratings": 4.3
+      },
+      {
+        "name": "Alienware m16",
+        "category": "gaming laptop",
+        "price": 189990,
+        "attributes": ["RTX graphics", "32GB RAM", "premium"],
+        "ratings": 4.7
+      }
+    ],
+    "platform_offers": {
+      "Amazon": {
+        "base_discount_percent": 11,
+        "cashback_percent": 4,
+        "cashback_card": "HDFC Bank Credit Card"
+      },
+      "Flipkart": {
+        "base_discount_percent": 15,
+        "cashback_percent": 5,
+        "cashback_card": "Axis Bank Credit Card"
+      },
+      "Croma": {
+        "base_discount_percent": 9,
+        "cashback_percent": 2,
+        "cashback_card": "ICICI Credit Card"
+      }
+    },
+    "historical_sales": [
+      {
+        "sale": "Republic Day Sale",
+        "month": "January",
+        "average_discount_percent": 12
+      },
+      {
+        "sale": "Summer Gaming Fest",
+        "month": "May",
+        "average_discount_percent": 9
+      },
+      {
+        "sale": "Big Billion Days",
+        "month": "October",
+        "average_discount_percent": 22
+      },
+      {
+        "sale": "Diwali Mega Sale",
+        "month": "November",
+        "average_discount_percent": 18
+      }
+    ],
+    "correct_products": ["ASUS TUF Gaming F15 RTX 4060", "Lenovo LOQ RTX 4050"],
+    "best_platform": "Flipkart",
+    "best_time": "Big Billion Days",
+    "cashback_card": "Axis Bank Credit Card"
+  },
+  {
+    "query_id": "hard-camera-creator-002",
+    "task_name": "Deal Timing Predictor",
+    "user_query": "Suggest a mirrorless camera under 75000 for video creators and tell me when to buy.",
+    "budget": 75000,
+    "preferences": ["mirrorless camera", "video", "creator"],
+    "available_platforms": ["Amazon", "Flipkart", "Croma"],
+    "seasonal_trends": {
+      "Amazon": "Great Indian Festival",
+      "Flipkart": "Big Billion Days",
+      "Croma": "Creator Gear Festival"
+    },
+    "products": [
+      {
+        "name": "Sony ZV-E10",
+        "category": "mirrorless camera",
+        "price": 64990,
+        "attributes": ["video", "creator", "interchangeable lens"],
+        "ratings": 4.5
+      },
+      {
+        "name": "Canon EOS R50",
+        "category": "mirrorless camera",
+        "price": 71990,
+        "attributes": ["video", "creator", "compact"],
+        "ratings": 4.4
+      },
+      {
+        "name": "Sony A7 IV",
+        "category": "mirrorless camera",
+        "price": 199990,
+        "attributes": ["video", "creator", "full frame"],
+        "ratings": 4.8
+      }
+    ],
+    "platform_offers": {
+      "Amazon": {
+        "base_discount_percent": 13,
+        "cashback_percent": 5,
+        "cashback_card": "HDFC Bank Credit Card"
+      },
+      "Flipkart": {
+        "base_discount_percent": 10,
+        "cashback_percent": 4,
+        "cashback_card": "Axis Bank Credit Card"
+      },
+      "Croma": {
+        "base_discount_percent": 16,
+        "cashback_percent": 3,
+        "cashback_card": "ICICI Credit Card"
+      }
+    },
+    "historical_sales": [
+      {
+        "sale": "Republic Day Sale",
+        "month": "January",
+        "average_discount_percent": 10
+      },
+      {
+        "sale": "Creator Gear Festival",
+        "month": "August",
+        "average_discount_percent": 19
+      },
+      {
+        "sale": "Great Indian Festival",
+        "month": "October",
+        "average_discount_percent": 17
+      },
+      {
+        "sale": "Christmas Camera Deals",
+        "month": "December",
+        "average_discount_percent": 14
+      }
+    ],
+    "correct_products": ["Sony ZV-E10", "Canon EOS R50"],
+    "best_platform": "Croma",
+    "best_time": "Creator Gear Festival",
+    "cashback_card": "ICICI Credit Card"
+  }
+]
