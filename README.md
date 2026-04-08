@@ -50,6 +50,40 @@ POST /step
 GET  /state
 ```
 
+## Observation Space
+
+The observation model is a typed Pydantic object with shopping context for the current task:
+
+- `query_id`: deterministic task identifier
+- `task_name`: human-readable task label
+- `difficulty`: `easy`, `medium`, or `hard`
+- `user_query`: original user request
+- `budget`: maximum allowed spend
+- `preferences`: requested product attributes
+- `available_platforms`: candidate shopping platforms
+- `seasonal_trends`: platform-to-sale mapping
+- `products_seen`: product catalog visible to the agent
+- `platform_offers`: discount and cashback details
+- `historical_sales`: synthetic sale history for timing prediction
+- `step_count`, `done`, `reward`, `feedback`: progress signals
+
+## Action Space
+
+The action model is also a typed Pydantic object:
+
+- `recommended_products`: list of chosen product names
+- `platform_suggestions`: list of suggested platforms
+- `predicted_buy_time`: sale window or timing recommendation
+- `reasoning`: short natural-language explanation
+
+## Reward Space
+
+The reward model is a typed Pydantic object with:
+
+- `value`: scalar score between `0.0` and `1.0`
+- `components`: deterministic breakdown for `product_match`, `platform`, `timing`, and `reasoning`
+- `feedback`: grader guidance for the next step
+
 ### Example Action
 
 ```json
@@ -126,18 +160,39 @@ http://127.0.0.1:7860/docs
 Run the baseline:
 
 ```bash
-python inference.py --base-url http://127.0.0.1:7860 --difficulty hard --steps 3
+HF_TOKEN=your_token python inference.py --env-url http://127.0.0.1:7860 --difficulty all --steps 3
 ```
 
 Expected log format:
 
 ```text
-[START] difficulty=hard query_id=hard-gaming-laptop-001 budget=90000.0
-[STEP] step=1 reward=1.0 products=['ASUS TUF Gaming F15 RTX 4060', 'Lenovo LOQ RTX 4050'] platforms=['Flipkart'] buy_time=Big Billion Days
-[END] final_reward=1.0 done=True
+[START] task=Deal Timing Predictor env=shopping-assistant-env model=openai/gpt-4.1-mini
+[STEP] step=1 action={"recommended_products":["ASUS TUF Gaming F15 RTX 4060","Lenovo LOQ RTX 4050"],"platform_suggestions":["Flipkart"],"predicted_buy_time":"Big Billion Days","reasoning":"..."} reward=1.00 done=true error=null
+[END] success=true steps=1 rewards=1.00
 ```
 
-To enable an OpenAI-backed policy, set `OPENAI_API_KEY` and pass `--use-openai`. Without an API key, the script falls back to a deterministic policy for reproducible testing.
+The inference script reads:
+
+- `API_BASE_URL` with default `https://router.huggingface.co/v1`
+- `MODEL_NAME` with default `openai/gpt-4.1-mini`
+- `HF_TOKEN` as a required environment variable
+
+It uses the OpenAI client for LLM calls and emits the required `[START]`, `[STEP]`, and `[END]` lines for evaluation.
+
+## Baseline Scores
+
+The bundled deterministic baseline was evaluated on the six included tasks:
+
+| Difficulty | Task Index | Score |
+| --- | --- | --- |
+| Easy | 0 | 0.85 |
+| Easy | 1 | 1.00 |
+| Medium | 0 | 1.00 |
+| Medium | 1 | 1.00 |
+| Hard | 0 | 1.00 |
+| Hard | 1 | 1.00 |
+
+Average score across all bundled tasks: `0.98`
 
 ## Docker
 

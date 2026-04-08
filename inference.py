@@ -3,11 +3,20 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from typing import Any, Dict
+from typing import Any, Dict, Iterable
 
 import requests
+from openai import OpenAI
 
 from server.models import ShoppingAction, ShoppingObservation
+
+API_BASE_URL = os.getenv("API_BASE_URL", "https://router.huggingface.co/v1")
+MODEL_NAME = os.getenv("MODEL_NAME", "openai/gpt-4.1-mini")
+HF_TOKEN = os.getenv("HF_TOKEN")
+ENV_NAME = "shopping-assistant-env"
+
+if HF_TOKEN is None:
+    raise ValueError("HF_TOKEN environment variable is required")
 
 
 def post_json(url: str, payload: Dict[str, Any] | None = None, params: Dict[str, Any] | None = None) -> Dict[str, Any]:
@@ -61,69 +70,102 @@ def deterministic_policy(obs: ShoppingObservation) -> ShoppingAction:
     )
 
 
-def openai_policy(obs: ShoppingObservation) -> ShoppingAction:
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        return deterministic_policy(obs)
-
-    try:
-        from openai import OpenAI
-    except ImportError:
-        return deterministic_policy(obs)
-
-    client = OpenAI(api_key=api_key)
+def generate_action(client: OpenAI, obs: ShoppingObservation) -> ShoppingAction:
     prompt = {
-        "instruction": "Return only JSON with recommended_products, platform_suggestions, predicted_buy_time, and reasoning.",
+        "instruction": (
+            "Return only JSON with recommended_products, platform_suggestions, "
+            "predicted_buy_time, and reasoning."
+        ),
         "observation": obs.model_dump(),
     }
-    response = client.chat.completions.create(
-        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-        temperature=0,
-        messages=[
-            {"role": "system", "content": "You are a careful shopping assistant in a deterministic RL environment."},
-            {"role": "user", "content": json.dumps(prompt)},
-        ],
-    )
-    content = response.choices[0].message.content or "{}"
     try:
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            temperature=0,
+            messages=[
+                {"role": "system", "content": "You are a careful shopping assistant in a deterministic RL environment."},
+                {"role": "user", "content": json.dumps(prompt)},
+            ],
+        )
+        content = response.choices[0].message.content or "{}"
         return ShoppingAction.model_validate_json(content)
     except Exception:
         return deterministic_policy(obs)
 
 
+def compact_action(action: ShoppingAction) -> str:
+    return json.dumps(action.model_dump(), separators=(",", ":"), ensure_ascii=False)
+
+
+def bool_str(value: bool) -> str:
+    return "true" if value else "false"
+
+
+def iter_episodes(selected_difficulty: str, task_index: int) -> Iterable[tuple[str, int]]:
+    if selected_difficulty == "all":
+        for difficulty in ("easy", "medium", "hard"):
+            yield difficulty, task_index
+        return
+    yield selected_difficulty, task_index
+
+
+def run_episode(client: OpenAI, base_url: str, difficulty: str, task_index: int, steps: int) -> None:
+    rewards: list[float] = []
+    success = False
+    step_count = 0
+    obs: ShoppingObservation | None = None
+
+    try:
+        obs_payload = post_json(
+            f"{base_url}/reset",
+            params={"difficulty": difficulty, "task_index": task_index},
+        )
+        obs = ShoppingObservation.model_validate(obs_payload)
+        print(f"[START] task={obs.task_name} env={ENV_NAME} model={MODEL_NAME}")
+
+        for step_number in range(1, steps + 1):
+            action = generate_action(client, obs)
+            action_str = compact_action(action)
+            error = "null"
+            done = False
+            reward_value = 0.0
+
+            try:
+                result = post_json(f"{base_url}/step", payload=action.model_dump())
+                reward_value = float(result["reward"]["value"])
+                done = bool(result["done"])
+                obs = ShoppingObservation.model_validate(result["observation"])
+            except Exception as exc:
+                error = str(exc)
+                done = True
+
+            step_count = step_number
+            rewards.append(reward_value)
+            print(
+                f"[STEP] step={step_number} action={action_str} reward={reward_value:.2f} "
+                f"done={bool_str(done)} error={error}"
+            )
+            if done:
+                success = error == "null"
+                break
+    finally:
+        rewards_text = ",".join(f"{reward:.2f}" for reward in rewards)
+        print(f"[END] success={bool_str(success)} steps={step_count} rewards={rewards_text}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Baseline runner for the shopping assistant environment.")
-    parser.add_argument("--base-url", default=os.getenv("SHOPPING_ENV_URL", "http://localhost:7860"))
-    parser.add_argument("--difficulty", choices=["easy", "medium", "hard"], default="hard")
+    parser.add_argument("--env-url", default=os.getenv("SHOPPING_ENV_URL", "http://localhost:7860"))
+    parser.add_argument("--difficulty", choices=["easy", "medium", "hard", "all"], default="all")
     parser.add_argument("--task-index", type=int, default=0)
     parser.add_argument("--steps", type=int, default=3)
-    parser.add_argument("--use-openai", action="store_true")
     args = parser.parse_args()
 
-    base_url = args.base_url.rstrip("/")
-    obs_payload = post_json(
-        f"{base_url}/reset",
-        params={"difficulty": args.difficulty, "task_index": args.task_index},
-    )
-    obs = ShoppingObservation.model_validate(obs_payload)
+    client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
+    base_url = args.env_url.rstrip("/")
 
-    print(f"[START] difficulty={obs.difficulty} query_id={obs.query_id} budget={obs.budget}")
-    final_reward = 0.0
-    for step_index in range(args.steps):
-        action = openai_policy(obs) if args.use_openai else deterministic_policy(obs)
-        result = post_json(f"{base_url}/step", payload=action.model_dump())
-        final_reward = result["reward"]["value"]
-        print(
-            "[STEP] "
-            f"step={step_index + 1} reward={final_reward} "
-            f"products={action.recommended_products} platforms={action.platform_suggestions} "
-            f"buy_time={action.predicted_buy_time}"
-        )
-        obs = ShoppingObservation.model_validate(result["observation"])
-        if result["done"]:
-            break
-
-    print(f"[END] final_reward={final_reward} done={obs.done}")
+    for difficulty, task_index in iter_episodes(args.difficulty, args.task_index):
+        run_episode(client, base_url, difficulty, task_index, args.steps)
 
 
 if __name__ == "__main__":

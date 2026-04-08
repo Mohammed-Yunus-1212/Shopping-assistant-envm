@@ -39,6 +39,13 @@ class ShoppingAssistantEnvironment:
             )
 
         reward = grade_action(action, self._task, self._difficulty)
+        loop_penalty = 0.02 * self._step_count
+        repeated_action_penalty = 0.05 if self._last_action == action else 0.0
+        adjusted_value = max(0.0, round(reward.value - loop_penalty - repeated_action_penalty, 4))
+        reward.value = adjusted_value
+        if repeated_action_penalty:
+            reward.feedback = f"{reward.feedback} Repeated actions are penalized."
+
         self._step_count += 1
         self._last_reward = reward.value
         self._best_reward = max(self._best_reward, reward.value)

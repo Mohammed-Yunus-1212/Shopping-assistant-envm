@@ -8,5 +8,5 @@ tasks:
   - hard
 api_schema: openenv-core
 license: MIT
-author: Your Name
+author: Riyasat
 entrypoint: server.app:app
